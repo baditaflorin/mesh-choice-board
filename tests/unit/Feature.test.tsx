@@ -20,6 +20,15 @@ describe("Feature (component)", () => {
     expect(screen.getByText("1 pick")).toBeInTheDocument();
   });
 
+  it("counts this phone among the phones in the room", () => {
+    const { rerender } = render(
+      <Feature room={createMockRoom({ peerCount: 7 })} config={config} />,
+    );
+    expect(screen.getByText("8 phones in this room")).toBeInTheDocument();
+    rerender(<Feature room={createMockRoom()} config={config} />);
+    expect(screen.getByText("1 phone in this room")).toBeInTheDocument();
+  });
+
   it("shows a connecting state when room is null", () => {
     render(<Feature room={null} config={config} />);
     expect(screen.getByRole("heading", { level: 1, name: "Choice Board" })).toBeInTheDocument();
