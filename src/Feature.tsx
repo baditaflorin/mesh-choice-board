@@ -9,6 +9,7 @@ const starterChoices = ["Walk and talk", "Coffee break", "Sketch together"];
 export function Feature({ room, config }: Props) {
   const board = useSharedChoices(room, "choice-board");
   const [draft, setDraft] = useState("");
+  const phones = (room?.peerCount ?? 0) + 1;
 
   const addChoice = () => {
     if (board.add(draft)) setDraft("");
@@ -18,7 +19,9 @@ export function Feature({ room, config }: Props) {
     <main className="choice-board">
       <div className="eyebrow">Shared preference board</div>
       <h1>Choice Board</h1>
-      <p className="lede">Add options, then tap every option you would happily choose.</p>
+      <p className="lede">
+        Add options, then tap every one you pick. Everybody sees how many picked it.
+      </p>
 
       <form
         className="composer"
@@ -44,7 +47,7 @@ export function Feature({ room, config }: Props) {
 
       {board.choices.length === 0 ? (
         <section className="empty-state">
-          <p>Start with a simple question, then add the options together.</p>
+          <p>Ask your question out loud and add the options above, or start with one of these:</p>
           <div className="starter-row" aria-label="Starter choices">
             {starterChoices.map((label) => (
               <button key={label} type="button" onClick={() => board.add(label)}>
@@ -92,9 +95,7 @@ export function Feature({ room, config }: Props) {
         </button>
       ) : null}
       <p className="status" aria-live="polite">
-        {room
-          ? `${room.peerCount} peer${room.peerCount === 1 ? "" : "s"} in this room`
-          : config.description}
+        {room ? `${phones} phone${phones === 1 ? "" : "s"} in this room` : config.description}
       </p>
     </main>
   );
